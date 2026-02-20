@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You</title>
+    <style>
+        :root {
+            --vintage-red: #b32d2d;
+            --cream: #e8d8c3;
+            --dark-text: #2c1a1a;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: var(--cream);
+            background-image: url('https://www.transparenttextures.com/patterns/natural-paper.png'); 
+            font-family: 'Courier New', Courier, monospace;
+            color: var(--dark-text);
+            overflow-x: hidden;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        /* Entry Screen Styles */
+        #intro-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            z-index: 100;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        #error-text {
+            color: var(--vintage-red);
+            font-weight: bold;
+            height: 20px;
+            margin-top: 10px;
+            opacity: 0;
+            transition: 0.3s;
+        }
+
+        /* Main Content Styles (Initially Hidden) */
+        #main-content {
+            display: none;
+            padding: 20px;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .content-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border: 1px solid #d1c4b2;
+            position: relative;
+            z-index: 10;
+        }
+
+        .cat-photo {
+            width: 100%;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        h1 {
+            color: var(--vintage-red);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 1.1rem;
+            margin: 15px 0;
+        }
+
+        button {
+            background: var(--vintage-red);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-family: inherit;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 1rem;
+        }
+
+        #not-interested-btn {
+            background: #666;
+            transition: transform 0.2s;
+        }
+
+        /* Falling effect */
+        .fall {
+            position: fixed;
+            top: -100px;
+            z-index: 200;
+            pointer-events: none;
+            animation: fall linear forwards;
+        }
+
+        .fall img {
+            width: 70px;
+            height: 70px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .fall.emoji {
+            font-size: 2rem;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        .hidden-message {
+            margin-top: 25px;
+            opacity: 0;
+            transition: 2s;
+            font-weight: bold;
+            color: var(--vintage-red);
+            font-size: 0.95rem;
+            text-align: left;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="intro-screen">
+        <h1>Are you interested? 🧐</h1>
+        <div class="btn-group">
+            <button id="interested-btn" onclick="handleInterested()">A. Interested</button>
+            <button id="not-interested-btn" onclick="handleNotInterested()">B. Not interested</button>
+        </div>
+        <div id="error-text">System Error: Action Denied 🚫</div>
+    </div>
+
+    <div id="main-content">
+        <div class="content-card">
+            <img src="1000101814.jpg" alt="Cats" class="cat-photo">
+            <h1>ykk i always wanted to express my words gunnu.</h1>
+            <p>Ooh but i just won't, so just itna samaj that you really matter to me gngg</p>
+            <button onclick="startMainMagic()">Click for free Sutta 🚬</button>
+            <div class="hidden-message" id="secret">
+                sach bolu? terse baat karna acha lagta hai. bas itna hi hai ilyy. ❤️ 
+                Plsss dntt hate me, actually you the only person im always intrested 
+                nd always waiting for your notification. I hate when we go through 
+                weeks of no communication feels heavy in chest. Medhaaa plss don't 
+                be meanie to me. 😿
+            </div>
+        </div>
+    </div>
+
+    <audio id="song">
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        let niScale = 1.0;
+
+        function handleNotInterested() {
+            // Shrink button
+            niScale -= 0.15;
+            if (niScale < 0.2) niScale = 0.2;
+            document.getElementById('not-interested-btn').style.transform = `scale(${niScale})`;
+            
+            // Show fake error
+            const errorText = document.getElementById('error-text');
+            errorText.style.opacity = '1';
+            setTimeout(() => errorText.style.opacity = '0', 1000);
+            
+            // Emoji shower 😠💅🏻
+            showerEmojis(["😠", "💅🏻"]);
+        }
+
+        function handleInterested() {
+            // Show Good message
+            const introH1 = document.querySelector('#intro-screen h1');
+            introH1.innerHTML = "Goooddd 🤭🫶🏻";
+            
+            // Emoji shower 🤭🫶🏻
+            showerEmojis(["🤭", "🫶🏻"]);
+            
+            // Redirect after delay
+            setTimeout(() => {
+                document.getElementById('intro-screen').style.display = 'none';
+                document.getElementById('main-content').style.display = 'flex';
+            }, 2000);
+        }
+
+        function showerEmojis(emojiArray) {
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const el = document.createElement("div");
+                    el.classList.add("fall", "emoji");
+                    el.innerHTML = emojiArray[Math.floor(Math.random() * emojiArray.length)];
+                    el.style.left = Math.random() * 100 + "vw";
+                    el.style.animationDuration = (Math.random() * 2 + 2) + "s";
+                    document.body.appendChild(el);
+                    setTimeout(() => el.remove(), 4000);
+                }, i * 100);
+            }
+        }
+
+        function startMainMagic() {
+            const song = document.getElementById("song");
+            song.play().catch(e => console.log("Audio playback error."));
+            createFallingImages();
+            document.getElementById("secret").style.opacity = "1";
+        }
+
+        function createFallingImages() {
+            const images = ["float1.jpg", "float2.jpg", "float3.jpg"];
+            for (let i = 0; i < 25; i++) {
+                setTimeout(() => {
+                    const el = document.createElement("div");
+                    el.classList.add("fall");
+                    const randomImg = images[Math.floor(Math.random() * images.length)];
+                    el.innerHTML = `<img src="${randomImg}">`;
+                    el.style.left = Math.random() * 100 + "vw";
+                    el.style.animationDuration = (Math.random() * 2 + 4) + "s";
+                    document.body.appendChild(el);
+                    setTimeout(() => el.remove(), 6000);
+                }, i * 250);
+            }
+        }
+    </script>
+</body>
+</html>
